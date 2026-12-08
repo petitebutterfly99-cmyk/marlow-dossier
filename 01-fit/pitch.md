@@ -33,25 +33,25 @@ Rather than mapping the entire desk, the current slice operates across three pri
 
 ```mermaid
 
-flowchart LR
-    A[Current Slice File Starts<br/>e.g. Harbor & Co CL-7781] --> B[Priya - Relationship Manager<br/>Client Contact & Draft Usage<br/>No Desk Sign-Off Authority]
-    B --> C[Sam Okonkwo's Operations Desk<br/>2 Analysts Prepare & Review File<br/>11-Day Desk Median Baseline]
-    C --> D{Local Workaround or<br/>Single-Laptop Artifact Used?}
-    D -- Yes --> E[Fragile Local / Laptop Fix<br/>Risk of Breaking on 19 Dec<br/>No >1 File Platform Routing Yet]
-    D -- No --> F[Standard Desk Package Sent<br/>Step-by-Step Sign-Off Names TBD]
+flowchart TD
+    A["Slice File Starts<br/>Harbor & Co CL-7781"] --> B["Priya - RM<br/>Draft Only / No Desk Sign-Off"]
+    B --> C["Sam Okonkwo's Desk<br/>2 Analysts / 11-Day Median"]
+    C --> D{"Local or Single-Laptop<br/>Workaround Used?"}
+    D -- Yes --> E["Fragile Local Fix<br/>Risk After 18 Dec / No >1 File Route"]
+    D -- No --> F["Desk Package Sent<br/>Named Sign-Offs TBD"]
     E --> F
-    F --> G[Compliance Review]
-    G --> H{Returned on 4<br/>Target Reasons?}
-    H -- Yes --> I[Compliance Return & Rework Loop<br/>Drives Cycle Time & Rework]
+    F --> G["Compliance Review"]
+    G --> H{"Returned on 4<br/>Target Reasons?"}
+    H -- Yes --> I["Return & Rework Loop<br/>Adds Delay & Rework"]
     I --> C
-    H -- No --> J[File Clears Compliance]
+    H -- No --> J["Clears Compliance"]
 
-    classDef slice fill:#E8F0FE,stroke:#1A73E8,stroke-width:2px,color:#174EA6
-    classDef rm fill:#FEF7E0,stroke:#F9AB00,stroke-width:2px,color:#7A4F01
-    classDef ops fill:#E6F4EA,stroke:#1E8E3E,stroke-width:2px,color:#0D652D
-    classDef risk fill:#FCE8E6,stroke:#D93025,stroke-width:2px,color:#A50E0E
-    classDef decision fill:#FFF3E0,stroke:#E37400,stroke-width:2px,color:#7A3E00
-    classDef compliance fill:#F3E8FD,stroke:#9334E6,stroke-width:2px,color:#4A148C
+    classDef slice fill:#E8F0FE,stroke:#1A73E8,stroke-width:2px,color:#174EA6,font-size:15px,padding:10px
+    classDef rm fill:#FEF7E0,stroke:#F9AB00,stroke-width:2px,color:#7A4F01,font-size:15px,padding:10px
+    classDef ops fill:#E6F4EA,stroke:#1E8E3E,stroke-width:2px,color:#0D652D,font-size:15px,padding:10px
+    classDef risk fill:#FCE8E6,stroke:#D93025,stroke-width:2px,color:#A50E0E,font-size:15px,padding:10px
+    classDef decision fill:#FFF3E0,stroke:#E37400,stroke-width:2px,color:#7A3E00,font-size:15px,padding:10px
+    classDef compliance fill:#F3E8FD,stroke:#9334E6,stroke-width:2px,color:#4A148C,font-size:15px,padding:10px
 
     class A slice
     class B rm
