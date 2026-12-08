@@ -1,48 +1,91 @@
 # Day-one pitch
 
 > Module 1 · Choose the Right Client and Pitch the Plan
-> Marlow, commercial onboarding. Your first meeting with the sponsor.
 
-You have chosen Marlow. Before anyone has mapped the desk, you pitch Dana Ruiz a first plan. You do not know enough yet, and that is normal: say what you know, what you would build, and what you still need to find out.
-
-Talk it through with your group, then write your own. Each person commits their own copy with the message `Pitch Marlow to Dana.` In Module 6 you compare this pitch with your finished dossier.
-
-Keep each part to a short paragraph, or one sketch. The whole pitch should take two minutes to present.
+Marlow, commercial onboarding. Your first meeting with the sponsor.
 
 ## 1. The problem or the use case
 
-What is broken, and the use case you would focus on first. Cite `marlow/engagement.md`.
+- What Is Broken: Commercial banking compliance files on Marlow's desk currently take a median of 11 days and suffer from repeated Compliance returns across four known failure reasons (averaging 2.3 returns per file). Upstream approvals do not prevent rework when Compliance continues kicking files back for those four reasons, while ad-hoc or single-person workarounds fail to scale across the desk.
 
-_____
+- First Use Case & Strict Scope Ceiling: We will focus on one bounded slice of the desk—starting immediately with Harbor & Co (CL-7781), an active file managed by Relationship Manager Priya ahead of Harbor & Co's board meeting on Friday, 23 October.
+
+- Hard Guardrails:
+   - Run only the checks the pilot is authorized to run against the four target return reasons.
+  - No "AI for credit"—this pilot does not evaluate creditworthiness or make underwriting decisions.
+  - No full-desk sprawl—map and build strictly for this single slice and stop there.
 
 ## 2. How the work is done today
 
-Who touches a file, and which systems hold what? One or two sentences. Cite `marlow/README.md` or `marlow/cast.md`.
+Rather than mapping the entire desk, the current slice operates across three primary touchpoints:
 
-_____
+- Priya (Relationship Manager): Manages the client relationship on CL-7781 (Harbor & Co) and works from a draft file, with no authority to sign off on behalf of the desk.
+
+- Operations Desk (Owned by Sam Okonkwo): Two desk analysts assemble and review file packages against compliance requirements. Desk records—not executive memory—hold actual slice volumes (reported around 118 files/quarter) and the exact timestamps behind the 11-day desk median.
+
+- Compliance: Reviews submitted files and issues returns when any of the four recurring return reasons appear. Today, local fixes or single-machine prompts cannot survive handoff, and recurring issues across multiple files lack a formal path back to Kestrel's core platform.
 
 ## 3. A rough system sketch
 
-Boxes and arrows: what the system reads, what it drafts, and where a person signs. Ask Claude Code for a Mermaid diagram and paste it below.
+The pilot runs in a shared team environment (zero single-laptop dependencies so nothing dies on 19 December). It reads slice inputs, runs only permitted pilot checks to generate a structured pre-submission draft, routes through named human sign-off checkpoints agreed with Sam Okonkwo and Compliance, and escalates any fix appearing in >1 file to Kestrel's platform team without adding new committees.
 
-_____
+flowchart TD
+    A[Slice File Inputs<br/>Start: Harbor & Co CL-7781] --> B[Kestrel Shared Pilot Engine<br/>Runs ONLY Permitted Pilot Checks]
+    B --> C[Draft Compliance Readiness Check<br/>Shared Environment - No Single-Laptop Prompts]
+    C --> D[Priya - RM<br/>Uses Draft / Client Context<br/>No Desk Sign-Off]
+    C --> E[Sam Okonkwo's Desk Analysts<br/>Verify & Stand Behind File<br/>Named Step Sign-Off TBD]
+    E --> F{Recurring Pattern<br/>in >1 File?}
+    F -- Yes --> G[Escalate to Kestrel Platform Team<br/>Per Letter Agreement - No Local Workarounds]
+    F -- No --> H[Compliance Review<br/>Named Step Sign-Off TBD]
+    H --> I[Clean File Complete<br/>0 Returns on 4 Target Reasons]
 
 ## 4. How we will know it works
 
-What would you measure, on how many files, before Dana funds the pilot?
+Success is measured strictly before our departure on 18 December 2026 (which is our handover/exit date, not the start of testing):
 
-_____
+- Early Milestone (CL-7781): Clean, accurate execution on Harbor & Co (CL-7781) ahead of its Friday, 23 October board meeting.
+
+- Quantitative Gate (15 Consecutive Files Before 18 December 2026):
+
+    1. Cycle Time: Reduce median desk cycle time from 11 days to ≤5 days, measured using the exact same start and stop timestamps used to calculate the current 11-day desk median.
+
+    2. Compliance Quality: Achieve zero returns across the four target return reasons (within permitted pilot checks) on 15 consecutive files completed prior to 18 December 2026.
+
+- Sustainability & Governance Conditions for Funded Pilot Approval:
+
+    - Post-Exit Ownership: Sam Okonkwo formally signs off as desk owner, supported by a 4-page handover pack and two analysts able to run a file independently and stand behind it.
+
+    - Zero Single-Person Dependency: Nothing lives on one person's laptop (yours, Priya's, or an individual analyst's) so operations continue uninterrupted on 19 December.
+
+    - Product Leverage: Any pattern appearing in >1 file is escalated to Kestrel's platform team for review rather than patched with local workarounds.
+
+    - Scope Discipline: Scope remains narrow (permitted checks only; no AI for credit; no added committees).
 
 ## 5. What we don't know yet
 
-At least three open questions you would chase in week one.
-
-1. _____
-2. _____
-3. _____
+1. What is currently broken or missing on Harbor & Co (CL-7781)? (Chase first with Priya ahead of the 23 October board meeting).
+2. What are the exact start and stop timestamps used to measure the 11-day desk median, and what are the verified file counts and slice boundaries in desk records? (Chase with Sam Okonkwo).
+3. Which exact checks is the pilot permitted to run across the four return reasons, and what is the named step-by-step sign-off chain? (Chase with Sam Okonkwo and Compliance to produce a plan with names next to every step).
+4. Where do single-laptop or local workarounds currently exist on the desk, and what shared tooling environment will Sam's two analysts use to run files independently? (Chase with Sam Okonkwo).
 
 ## 6. The ask
 
-What you need from Dana, Sam and compliance in the first week.
+We are keeping governance lightweight—no new committees—and focusing Week 1 strictly on unlocking the slice:
 
-_____
+- From Priya (Start First): A Day-1 walkthrough of Harbor & Co (CL-7781) to identify what is missing or broken ahead of the Friday, 23 October board meeting.
+
+- From Sam Okonkwo (Operations Owner):
+
+    - Desk records confirming actual slice volume, slice boundaries, and the exact start/stop clock for the 11-day desk median.
+
+    - Co-design of the step-by-step approval plan with named owners alongside Compliance.
+
+    - Confirmation of the shared environment for his two analysts and acceptance criteria for the 4-page handover pack.
+
+- From Compliance: Confirmation of the exact permitted pilot checks (locking the boundary so scope does not grow) and co-sign-off on the named step-by-step approval plan.
+
+- From Dana Ruiz (Executive Sponsor):
+
+    - Unblocking standard system access requests (submitted via Marlow's normal provisioning process under Dana's sponsorship) if any request stalls.
+
+    - Sign-off on the named step-by-step slice plan once agreed with Sam Okonkwo and Compliance.
