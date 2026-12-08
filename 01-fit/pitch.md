@@ -27,34 +27,38 @@ Rather than mapping the entire desk, the current slice operates across three pri
 
 ## 3. A rough system sketch
 
-The pilot runs in a shared team environment (zero single-laptop dependencies so nothing dies on 19 December). It reads slice inputs, runs only permitted pilot checks to generate a structured pre-submission draft, routes through named human sign-off checkpoints agreed with Sam Okonkwo and Compliance, and escalates any fix appearing in >1 file to Kestrel's platform team without adding new committees.
+- Current As-Is Slice Flow: A file on the active slice (beginning with Harbor & Co CL-7781 ahead of the 23 October board meeting) moves through Priya (who uses a draft without desk sign-off authority), Sam Okonkwo's operations desk (where two analysts prepare and stand behind files against the 11-day desk median), and Compliance (where returns on the four target reasons send files back for rework).
+
+- Fragile Gaps Today: Ad-hoc or single-laptop artifacts risk breaking after 18 December 2026 (on 19 December), step-by-step named sign-offs across the desk and Compliance are not yet mapped, and recurring fixes across more than one file (>1 file) lack a formal path to Kestrel's platform team.
 
 ```mermaid
-flowchart TD
-    A[Slice File Inputs<br/>Start: Harbor & Co CL-7781] --> B[Kestrel Shared Pilot Engine<br/>Runs ONLY Permitted Pilot Checks]
-    B --> C[Draft Compliance Readiness Check<br/>Shared Environment - No Single-Laptop Prompts]
-    C --> D[Priya - RM<br/>Uses Draft / Client Context<br/>No Desk Sign-Off]
-    C --> E[Sam Okonkwo's Desk Analysts<br/>Verify & Stand Behind File<br/>Named Step Sign-Off TBD]
-    E --> F{Recurring Pattern<br/>in >1 File?}
-    F -- Yes --> G[Escalate to Kestrel Platform Team<br/>Per Letter Agreement - No Local Workarounds]
-    F -- No --> H[Compliance Review<br/>Named Step Sign-Off TBD]
-    H --> I[Clean File Complete<br/>0 Returns on 4 Target Reasons]
 
-    %% Color Definitions
-    classDef engine fill:#E8F0FE,stroke:#1A73E8,stroke-width:2px,color:#174EA6
+flowchart TD
+    A[Current Slice File Starts<br/>e.g. Harbor & Co CL-7781] --> B[Priya - Relationship Manager<br/>Client Contact & Draft Usage<br/>No Desk Sign-Off Authority]
+    B --> C[Sam Okonkwo's Operations Desk<br/>2 Analysts Prepare & Review File<br/>11-Day Desk Median Baseline]
+    C --> D{Local Workaround or<br/>Single-Laptop Artifact Used?}
+    D -- Yes --> E[Fragile Local / Laptop Fix<br/>Risk of Breaking on 19 Dec<br/>No >1 File Platform Routing Yet]
+    D -- No --> F[Standard Desk Package Sent<br/>Step-by-Step Sign-Off Names TBD]
+    E --> F
+    F --> G[Compliance Review]
+    G --> H{Returned on 4<br/>Target Reasons?}
+    H -- Yes --> I[Compliance Return & Rework Loop<br/>Drives Cycle Time & Rework]
+    I --> C
+    H -- No --> J[File Clears Compliance]
+
+    classDef slice fill:#E8F0FE,stroke:#1A73E8,stroke-width:2px,color:#174EA6
     classDef rm fill:#FEF7E0,stroke:#F9AB00,stroke-width:2px,color:#7A4F01
     classDef ops fill:#E6F4EA,stroke:#1E8E3E,stroke-width:2px,color:#0D652D
+    classDef risk fill:#FCE8E6,stroke:#D93025,stroke-width:2px,color:#A50E0E
     classDef decision fill:#FFF3E0,stroke:#E37400,stroke-width:2px,color:#7A3E00
     classDef compliance fill:#F3E8FD,stroke:#9334E6,stroke-width:2px,color:#4A148C
-    classDef escalation fill:#FCE8E6,stroke:#D93025,stroke-width:2px,color:#A50E0E
 
-    %% Assign Colors to Nodes
-    class A,B,C engine
-    class D rm
-    class E ops
-    class F decision
-    class H,I compliance
-    class G escalation
+    class A slice
+    class B rm
+    class C,J ops
+    class E,I risk
+    class D,H decision
+    class F,G compliance
 ```
 
 ## 4. How we will know it works
