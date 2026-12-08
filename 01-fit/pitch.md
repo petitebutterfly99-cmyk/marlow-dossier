@@ -39,6 +39,22 @@ flowchart TD
     F -- Yes --> G[Escalate to Kestrel Platform Team<br/>Per Letter Agreement - No Local Workarounds]
     F -- No --> H[Compliance Review<br/>Named Step Sign-Off TBD]
     H --> I[Clean File Complete<br/>0 Returns on 4 Target Reasons]
+
+    %% Color Definitions
+    classDef engine fill:#E8F0FE,stroke:#1A73E8,stroke-width:2px,color:#174EA6
+    classDef rm fill:#FEF7E0,stroke:#F9AB00,stroke-width:2px,color:#7A4F01
+    classDef ops fill:#E6F4EA,stroke:#1E8E3E,stroke-width:2px,color:#0D652D
+    classDef decision fill:#FFF3E0,stroke:#E37400,stroke-width:2px,color:#7A3E00
+    classDef compliance fill:#F3E8FD,stroke:#9334E6,stroke-width:2px,color:#4A148C
+    classDef escalation fill:#FCE8E6,stroke:#D93025,stroke-width:2px,color:#A50E0E
+
+    %% Assign Colors to Nodes
+    class A,B,C engine
+    class D rm
+    class E ops
+    class F decision
+    class H,I compliance
+    class G escalation
 ```
 
 ## 4. How we will know it works
