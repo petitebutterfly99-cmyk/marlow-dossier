@@ -29,6 +29,7 @@ Rather than mapping the entire desk, the current slice operates across three pri
 
 The pilot runs in a shared team environment (zero single-laptop dependencies so nothing dies on 19 December). It reads slice inputs, runs only permitted pilot checks to generate a structured pre-submission draft, routes through named human sign-off checkpoints agreed with Sam Okonkwo and Compliance, and escalates any fix appearing in >1 file to Kestrel's platform team without adding new committees.
 
+```mermaid
 flowchart TD
     A[Slice File Inputs<br/>Start: Harbor & Co CL-7781] --> B[Kestrel Shared Pilot Engine<br/>Runs ONLY Permitted Pilot Checks]
     B --> C[Draft Compliance Readiness Check<br/>Shared Environment - No Single-Laptop Prompts]
@@ -38,6 +39,7 @@ flowchart TD
     F -- Yes --> G[Escalate to Kestrel Platform Team<br/>Per Letter Agreement - No Local Workarounds]
     F -- No --> H[Compliance Review<br/>Named Step Sign-Off TBD]
     H --> I[Clean File Complete<br/>0 Returns on 4 Target Reasons]
+```
 
 ## 4. How we will know it works
 
