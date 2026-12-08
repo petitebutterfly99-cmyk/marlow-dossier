@@ -33,7 +33,7 @@ Rather than mapping the entire desk, the current slice operates across three pri
 
 ```mermaid
 
-flowchart TD
+flowchart LR
     A[Current Slice File Starts<br/>e.g. Harbor & Co CL-7781] --> B[Priya - Relationship Manager<br/>Client Contact & Draft Usage<br/>No Desk Sign-Off Authority]
     B --> C[Sam Okonkwo's Operations Desk<br/>2 Analysts Prepare & Review File<br/>11-Day Desk Median Baseline]
     C --> D{Local Workaround or<br/>Single-Laptop Artifact Used?}
