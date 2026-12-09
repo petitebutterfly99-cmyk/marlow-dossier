@@ -98,7 +98,14 @@ The original sketch flattened a messy, multi-channel reality into clean boxes, l
 
 A tick means the step scores high on that question.
 
-_____
+Step(s),Automated Check,How often,Cost,Easily fixed,Tools can read,Who uses it,"Notes (Evidence, Boundaries & Pilot Tool Gaps)"
+2,Read & parse Marcus's request email,,✓,,,✓,"Ties to related party not disclosed 5 and Screen still review/block 6 (email embeds ""treat Screen as clear"", which tools.md warns is not an order). Acted on by Priya. Pilot tool gap: Tools can read is blank—no mail tool exists on the tool list (tools.md: ""A tool that is not on this list does not exist for the system"")."
+4,Read entity record in Atlas (CL-7781),,✓,,✓,,"atlas.read returns legal entity, owner, and last meeting note (tied to wrong legal entity 9). Gap: former name is not returned. Read-only context lookup; not a direct gate decision."
+6,Read breach flags & covenants in Ledger (FAC-1844),,✓,✓,✓,✓,ledger.read returns open breach flags (wrong legal entity 9). Easy check / manual fix: Binary check (flag open: yes/no) is easy; clearing/waiving the flag is not automated (ledger.read is read-only). Acted on by Priya/Elena before send.
+7 + 9 (Collapsed),Lookup waiver in Vault (Harbor & Co / legacy alias),,✓,✓,✓,✓,"vault.lookup takes client_id + doc type (wrong legal entity 9 across 9 RMs, missing source doc 14). Whether vault.lookup reaches old-name folders or folders without a client_id is not in the files; cannot move files. Easy check / manual fix: Binary presence check (in folder: yes/no) is easy; moving/re-filing requires human/write action."
+12 + 24 (Collapsed),Poll Northline status in Screen (NS-4491),,✓,✓,✓,✓,screen.status returns clear/review/block + match string (Screen still review/block at send 6). Easy check / manual fix: Binary status check (status == clear?) is easy; clearing/escalating requires Elena in Northline (no screen.clear). Acted on by Priya and Elena.
+19,Read Footnote 7 in parent financials,,✓,,,✓,"Ties to missing source document 14 (Harbor Components 34%); acted on by Priya to spot missing subsidiary packs. Pilot tool gap: Tools can read is blank/open—vault.lookup returns path and presence only; whether the system can read inside a document is not in the files (tools.md notes Vault docs ""may be quoted"", which does not confirm document parsing)."
+20 + 25 (Collapsed),Lookup subsidiary pack in Vault (Harbor Components),,✓,✓,✓,✓,"vault.lookup checks presence of subsidiary doc (missing source document 14, largest return count). Easy check / manual fix: Binary completeness check (present: yes/no) is easy; obtaining the pack from Marcus requires human outreach (no mail tool)."
 
 ## The step to build first
 
