@@ -6,40 +6,40 @@
 ## Discovery
 
 ### Process map
-
-#	Step	Who does it	System	What it changes	Accountable
-1	Sends the increase request at 07:41 ($800k to $4.2m, 23 Oct board, $600k to Ortega Freight, "treat Screen as clear")	Marcus	Mail	Nothing in the systems	Marcus
-2	Reads the email, highlights the amounts and Ortega Freight, hovers over the Screen line and the Lina line	Priya	Mail	Nothing	Priya
-3	Tells Dana in chat it is a straight increase	Priya	Chat	Sets Dana's expectation before any check	Priya
-4	Opens Atlas CL-7781: owner, last meeting note, former name field	Priya	Atlas (read)	Nothing	Priya
-5	Returns to the email, notes it says logistics, does not ask who	Priya	Mail	Nothing	Priya
-6	Opens FAC-1844, sees the Q3 2024 breach flag open and the clearance rule	Priya	Ledger (read)	Nothing	Priya
-7	Searches Vault for Harbor & Co, finds no waiver	Priya	Vault (read)	Nothing	Priya
-8	Asks in chat where the waiver for the Q3 2024 breach is	Elena	Chat	Prompts a second search	Elena
-9	Searches Vault for Harbor Logistics, finds the waiver	Priya	Vault (read)	Nothing	Priya
-10	Opens the move option, does not move the letter	Priya	Vault (no write)	Nothing. Letter stays in the stale folder, Ledger flag stays open	Not named in the records
-11	Sets NS-4491 to review	Northline	Screen	Status review	Northline
-12	Opens the Screen feed for NS-4491	Priya	Screen (read)	Nothing	Priya
-13	Phones Priya: different Ortega, note it and move on, owns 30% of Ortega Freight	Lina	Phone, outside systems	Nothing in the systems	Lina
-14	Writes file points in her own Notes app (24 Oct, "waived", Lina 30%, Screen "different Ortega")	Priya	Notes app, outside Marlow systems	Her personal notes only	Priya
-15	Asks Elena in chat if she can note the match and move on	Priya	Chat	Nothing	Priya
-16	Replies that she clears reviews, in Northline	Elena	Chat	Stops the clearance in the memo	Elena
-17	Deletes the Screen bullet from her Notes app	Priya	Notes app	Her notes	Priya
-18	Re-reads the email, connects the $600k for Ortega Freight to Lina's 30%	Priya	Mail	Nothing	Priya
-19	Opens the parent financials attachment, highlights Footnote 7 (Harbor Components 34%)	Priya	Mail attachment (same file as Vault)	Nothing	Priya
-20	Searches Vault for Harbor Components, finds nothing	Priya	Vault (read)	Nothing	Priya
-21	Emails Marcus for the subsidiary pack at 14:31	Priya	Mail	Request sent to the client	Priya
-22	Checks sent mail, no reply, no chase	Priya	Mail	Nothing	Priya
-23	Copies the 2025 annual review committee pack (18 Sept 2025) to draft	Priya	Memo	Creates a draft under Memo/CL-7781/draft/ with "waiver on file" carried over	Priya
-24	Checks NS-4491, still review	Priya	Screen (read)	Nothing	Priya
-25	Searches Vault for Harbor Components again, still nothing	Priya	Vault (read)	Nothing	Priya
-26	Reads the Calendar: credit committee Thu 22 Oct 10:00, slot requested, not confirmed	Priya	Calendar (read)	Nothing	Dana gives the slot
-27	Opens the "Harbor increase" draft, says it will be a return, stops before writing the polished version	Priya	Memo	Nothing yet. Elena has not had it	Priya
-28	Not reached: reviews the memo, clears or escalates NS-4491 in Northline	Elena	Memo, Northline	Pass or return. Screen status	Elena
-29	Not reached: confirms or withholds the committee slot	Dana	Calendar	Committee date	Dana
-30	Not reached: signs the memo for committee	Priya	Memo	Signed memo	Priya
-31	Not reached: committee sits, minute filed in Memo/CL-7781/minute/	Committee, Ruth Pell	Memo	Minute on file	Ruth Pell
-32	Not reached: books the new limit	Sam Okonkwo's team	Ledger (write)	Limit updated	Sam Okonkwo
+| # | Step | Who does it | System | What it changes | Accountable | Mark | Reason |
+| :---: | :--- | :--- | :--- | :--- | :--- | :---: | :--- |
+| **1** | Sends the increase request at 07:41 ($800k to $4.2m, 23 Oct board, $600k to Ortega Freight, "treat Screen as clear") | Marcus | Mail | Nothing in the systems | Marcus | Human | External client intake—requires the borrower's decision to initiate a facility increase request and state terms/proceeds. |
+| **2** | Reads the email, highlights the amounts and Ortega Freight, hovers over the Screen line and the Lina line | Priya | Mail | Nothing | Priya | Automate | Plain code/AI parsing can extract amounts, named payees (Ortega Freight), and embedded claims from the intake email without manual reading. |
+| **3** | Tells Dana in chat it is a straight increase | Priya | Chat | Sets Dana's expectation before any check | Priya | Delete | Removing this unverified pre-check message does not change the credit outcome—and actively misleads Dana before system checks run. |
+| **4** | Opens Atlas CL-7781: owner, last meeting note, former name field | Priya | Atlas (read) | Nothing | Priya | Automate | Read-only lookup of entity metadata (owner, last meeting note, former name) is deterministic and fully automatable. |
+| **5** | Returns to the email, notes it says logistics, does not ask who | Priya | Mail | Nothing | Priya | Delete | Duplicate manual re-read with zero system change or follow-up; removing it does not change the result. |
+| **6** | Opens FAC-1844, sees the Q3 2024 breach flag open and the clearance rule | Priya | Ledger (read) | Nothing | Priya | Automate | Read-only check of open breach flags and clearance rules on FAC-1844 can be queried directly by code. |
+| **7** | Searches Vault for Harbor & Co, finds no waiver | Priya | Vault (read) | Nothing | Priya | Automate | Deterministic document lookup in Vault under the current entity name (Harbor & Co) is a standard automated query. |
+| **8** | Asks in chat where the waiver for the Q3 2024 breach is | Elena | Chat | Prompts a second search | Elena | Delete | Reactive manual nudge caused solely by the unlinked waiver in Vault; once automated cross-name lookup/linking runs, this chat prompt has no effect on the outcome. |
+| **9** | Searches Vault for Harbor Logistics, finds the waiver | Priya | Vault (read) | Nothing | Priya | Automate | Automated search across Atlas former-name aliases (Harbor Logistics) finds the stranded waiver immediately without manual hunting. |
+| **10** | Opens the move option, does not move the letter | Priya | Vault (no write) | Nothing. Letter stays in the stale folder, Ledger flag stays open | Not named in the records | Delete | A stalled half-action that writes nothing and changes nothing; removing it leaves the state identical (while moving/linking the verified waiver is governed by policy/permissions). |
+| **11** | Sets NS-4491 to review | Northline | Screen | Status review | Northline | Automate | Automated screening engine rule (Northline) flagging a partial sanctions/watch-list hit (L. Ortega Trading). |
+| **12** | Opens the Screen feed for NS-4491 | Priya | Screen (read) | Nothing | Priya | Automate | Read-only status polling of NS-4491 in Screen can be fetched automatically via API/system check. |
+| **13** | Phones Priya: different Ortega, note it and move on, owns 30% of Ortega Freight | Lina | Phone, outside systems | Nothing in the systems | Lina | Delete | Off-system verbal assertion cannot clear Northline or substitute for written related-party documentation; removing it does not change valid clearance. |
+| **14** | Writes file points in her own Notes app (24 Oct, "waived", Lina 30%, Screen "different Ortega") | Priya | Notes app, outside Marlow systems | Her personal notes only | Priya | Delete | Single-laptop artifact outside Marlow systems containing wrong dates and unverified claims; removing it prevents contamination without changing the result. |
+| **15** | Asks Elena in chat if she can note the match and move on | Priya | Chat | Nothing | Priya | Delete | Off-policy workaround request to bypass Northline via memo text; removing it does not change the result since only Northline clearance counts. |
+| **16** | Replies that she clears reviews, in Northline | Elena | Chat | Stops the clearance in the memo | Elena | Delete | Boundary enforcement only needed because Step 15 happened; once Step 15 is removed, this chat reply is unnecessary. |
+| **17** | Deletes the Screen bullet from her Notes app | Priya | Notes app | Her notes | Priya | Delete | Local cleanup of an off-system personal note; removing this step does not change any Marlow system record or outcome. |
+| **18** | Re-reads the email, connects the $600k for Ortega Freight to Lina's 30% | Priya | Mail | Nothing | Priya | Automate | Cross-referencing named use-of-proceeds payees (Ortega Freight) against director/beneficial-owner disclosures (Lina Ortega) can be flagged automatically for Compliance/Credit review. |
+| **19** | Opens the parent financials attachment, highlights Footnote 7 (Harbor Components 34%) | Priya | Mail attachment (same file as Vault) | Nothing | Priya | Automate | Document parsing/AI extraction can detect parent-only statements and material subsidiary revenue footnotes (Harbor Components Ltd = 34%) automatically. |
+| **20** | Searches Vault for Harbor Components, finds nothing | Priya | Vault (read) | Nothing | Priya | Automate | Automated completeness check comparing footnote subsidiaries against Vault holdings immediately detects the missing subsidiary pack. |
+| **21** | Emails Marcus for the subsidiary pack at 14:31 | Priya | Mail | Request sent to the client | Priya | Automate | Triggering a templated client document request when a required subsidiary pack is missing in Vault requires no third-party sign-off and is low-cost to reverse. |
+| **22** | Checks sent mail, no reply, no chase | Priya | Mail | Nothing | Priya | Delete | Passive check with no follow-up action taken; removing it changes nothing (unlike an automated reminder chase). |
+| **23** | Copies the 2025 annual review committee pack (18 Sept 2025) to draft | Priya | Memo | Creates a draft under Memo/CL-7781/draft/ with "waiver on file" carried over | Priya | Delete | Copying a stale prior-year memo injects unverified claims ("waiver on file") into the new package; generating/populating the draft from live verified system records replaces it cleanly. |
+| **24** | Checks NS-4491, still review | Priya | Screen (read) | Nothing | Priya | Automate | Read-only status polling of NS-4491 can be automated via event/status check instead of manual re-checking. |
+| **25** | Searches Vault for Harbor Components again, still nothing | Priya | Vault (read) | Nothing | Priya | Automate | Automated Vault ingestion/check eliminates repeated manual searches for the missing subsidiary pack. |
+| **26** | Reads the Calendar: credit committee Thu 22 Oct 10:00, slot requested, not confirmed | Priya | Calendar (read) | Nothing | Dana gives the slot | Automate | Read-only check of committee slot status (requested vs. confirmed) in Calendar is deterministic. |
+| **27** | Opens the "Harbor increase" draft, says it will be a return, stops before writing the polished version | Priya | Memo | Nothing yet. Elena has not had it | Priya | Delete | Manual realization/pause caused by unresolved upstream holes; removing it does not change the result once pre-submission gates catch the blockers automatically. |
+| **28** | Not reached: reviews the memo, clears or escalates NS-4491 in Northline | Elena | Memo, Northline | Pass or return. Screen status | Elena | Human | Requires Elena Voss's formal Compliance decision and sign-off inside Northline (strict governance boundary; cannot be delegated or automated). |
+| **29** | Not reached: confirms or withholds the committee slot | Dana | Calendar | Committee date | Dana | Human | Requires Dana Ruiz's executive scheduling decision/sign-off to grant or withhold the credit committee slot. |
+| **30** | Not reached: signs the memo for committee | Priya | Memo | Signed memo | Priya | Human | Requires Priya's formal RM accountability and signature on the credit memo before committee submission. |
+| **31** | Not reached: committee sits, minute filed in Memo/CL-7781/minute/ | Committee, Ruth Pell | Memo | Minute on file | Ruth Pell | Human | Formal credit committee approval decision and official minute governance by Ruth Pell (expensive to undo and requires multi-party sign-off). |
+| **32** | Not reached: books the new limit | Sam Okonkwo's team | Ledger (write) | Limit updated | Sam Okonkwo | Human | Live credit facility write ($800k → $4.2m) in Ledger under Sam Okonkwo's desk authority—financially material and expensive to undo once booked. |
 
 ### One gap I checked
 
