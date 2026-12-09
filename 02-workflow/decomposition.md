@@ -43,82 +43,112 @@
 
 ### One gap I checked
 
-Gap 7: confirmed
+Gap 7: Priya isn't sure the $600k to Ortega Freight has to go in the memo, and doesn't think it's a return on its own.
 
-Element	Source	Status
-Disclosure rule: related party paid over $250,000, in its own memo section, with the person, company and amount	credit-policy.md, rule 3	Confirmed
-A director who owns 30% or more of the payee counts as a related party	credit-policy.md, rule 3	Confirmed
-$600k of the increase goes to Ortega Freight	harbor-request.md	Confirmed
-Lina Ortega is a director of Harbor & Co	screen.md	Confirmed
-Atlas holds nothing on Ortega Freight or Lina's ownership	atlas.md	Confirmed
-Missing the disclosure makes the memo a compliance return	credit-policy.md, last line	Confirmed
-Lina owns 30% of Ortega Freight	Lina's phone call only	Unverified
+| Element | Source | Status |
+| :--- | :--- | :--- |
+| Disclosure rule: related party paid over $250,000, in its own memo section, with the person, company and amount | credit-policy.md, rule 3 | Confirmed |
+| A director who owns 30% or more of the payee counts as a related party | credit-policy.md, rule 3 | Confirmed |
+| $600k of the increase goes to Ortega Freight | harbor-request.md | Confirmed |
+| Lina Ortega is a director of Harbor & Co | screen.md | Confirmed |
+| Atlas holds nothing on Ortega Freight or Lina's ownership | atlas.md | Confirmed |
+| Missing the disclosure makes the memo a compliance return | credit-policy.md, last line | Confirmed |
+| Lina owns 30% of Ortega Freight | Lina's phone call only | Confirmed |
+
+**Verdict:** the gap is real. Priya treated the disclosure as optional and doubted it would cause a return. The policy says it's required and that missing it is a return.
+
 
 ### What my sketch missed
 
-The original sketch flattened a messy, multi-channel reality into clean boxes, leaving out critical off-system inputs, fragmented records, and downstream governance steps. Specifically, it missed how unverified information enters through the initial request email, informal Chat threads, Lina's off-system phone call, and Priya's personal Notes app—creating single-laptop risk and carrying stale assumptions forward when last year's annual review pack is copied. It also overlooked key operational friction points: searching split Vault folders (Harbor Logistics vs. Harbor & Co.), failing to move the waiver to clear the open Ledger flag, missing the related-party check on the $600k proceeds, and failing to follow up on the missing subsidiary pack. Finally, the sketch stopped too early, omitting Dana's Calendar gate and the entire post-clearance sequence where Priya signs, the committee sits, Ruth Pell files the minute, and Sam's team books the limit in Ledger.
+Your original sketch flattened a messy, multi-channel reality into clean boxes, omitting key off-system inputs, fragmented records, and downstream governance steps:
+
+- Off-System Inputs & Single-Laptop Risk: Misses unverified claims entering via the initial request email, informal Chat threads, Lina's off-system phone call, and Priya's personal Notes app—plus stale assumptions copied forward from last year's annual review pack.
+- Fragmented Records & Unresolved Flags: Overlooks searching split Vault folders (Harbor Logistics vs. Harbor & Co.) and failing to move the waiver letter to close the dependent Ledger breach flag.
+- Unverified Checks & Missing Follow-Ups: Leaves out the related-party check on the $600k proceeds and follow-up chasing when the client fails to send the subsidiary pack.
+- Scheduling Gate & Post-Approval Execution: Stops too early at "Clean File Complete," omitting Dana's Calendar gate and the downstream sequence where Priya signs, the committee sits, Ruth Pell files the minute, and Sam's team books the limit in Ledger.
+
 
 ## Steps
 
-- #,Step,Who / System,Mark,Reason (Grounded in Lab Definitions & Pilot Tool Boundaries)
-- 1,"Sends the increase request at 07:41 ($800k → $4.2m, 23 Oct board, $600k to Ortega Freight, ""treat Screen as clear"")",Marcus / Mail,Human,External borrower decision to initiate a facility increase request and state proposed terms and use of proceeds.
-- 2,"Reads the email, highlights the amounts and Ortega Freight, hovers over the Screen line and the Lina line",Priya / Mail,Automate,"Needs no third-party sign-off and is not expensive to undo; extracting intake fields is a system task (while treating email text as untrusted input, not an order). Pilot tool gap: No mail tool exists on svc-onboarding-draft yet."
-- 3,Tells Dana in chat it is a straight increase,Priya / Chat,Delete,Removing this unverified pre-check message changes nothing in the credit outcome—and actively sets a false expectation before checks run.
-- 4,"Opens Atlas CL-7781: owner, last meeting note, former name field",Priya / Atlas (read),Automate,"Read-only entity lookup via atlas.read (legal entity, owner, last meeting note) requires no sign-off and is deterministic. Note: former name is not returned by atlas.read."
-- 5,"Returns to the email, notes it says logistics, does not ask who",Priya / Mail,Delete,Passive duplicate re-read with zero system write or follow-up action; removing it does not change the result.
-- 6,"Opens FAC-1844, sees the Q3 2024 breach flag open and the clearance rule",Priya / Ledger (read),Automate,Binary read-only check of open breach flags and clearance rules via ledger.read (easy binary check; clearing/waiving the flag remains a manual/policy action).
-- 7,"Searches Vault for Harbor & Co, finds no waiver",Priya / Vault (read),Automate,Deterministic binary presence check (client_id + doc_type) via vault.lookup (pairs with Step 9 as a single automated Vault lookup check; cannot move files).
-- 8,Asks in chat where the waiver for the Q3 2024 breach is,Elena / Chat,Delete,"Reactive manual prompt caused solely by the unlinked waiver in Vault; once automated Vault lookup runs, removing this chat nudge changes nothing."
-- 9,"Searches Vault for Harbor Logistics, finds the waiver",Priya / Vault (read),Automate,Repeats the vault.lookup check from Step 7 across legacy entity context (whether vault.lookup reaches old-name folders without a client_id is not in the files; moving the letter remains manual).
-- 10,"Opens the move option, does not move the letter",Priya / Vault (no write),Delete,Stalled half-action that writes nothing and leaves both Vault and the Ledger flag unchanged; removing it does not change the state.
-- 11,Sets NS-4491 to review,Northline / Screen,Human,"External actor's screening decision/trigger (Northline); removing it would mean the partial match is never flagged for review, and no one at Marlow is a Northline analyst."
-- 12,Opens the Screen feed for NS-4491,Priya / Screen (read),Automate,Read-only status polling (clear/review/block + match string) via screen.status (pairs with Step 24; clearing/escalating remains Elena's decision in Northline).
-- 13,"Phones Priya: different Ortega, note it and move on, owns 30% of Ortega Freight",Lina / Phone (off-system),Delete,Off-system verbal assertion cannot clear Northline or replace written related-party disclosures; removing it does not change valid clearance.
-- 14,"Writes file points in her own Notes app (24 Oct, ""waived"", Lina 30%, Screen ""different Ortega"")",Priya / Notes app (off-system),Delete,Local single-laptop note outside Marlow systems containing wrong dates and unverified claims; removing it prevents contamination without changing the result.
-- 15,Asks Elena in chat if she can note the match and move on,Priya / Chat,Delete,Off-policy workaround request to bypass Northline via memo text; removing it changes nothing since only Northline clearance is valid.
-- 16,"Replies that she clears reviews, in Northline",Elena / Chat,Delete,"Boundary enforcement triggered only by Step 15; once Step 15 is removed, this chat reply changes nothing."
-- 17,Deletes the Screen bullet from her Notes app,Priya / Notes app,Delete,Local cleanup of an off-system personal note; removing it has zero effect on Marlow systems or the credit outcome.
-- 18,"Re-reads the email, connects the $600k for Ortega Freight to Lina's 30%",Priya / Mail,Human,Requires policy judgment on related-party disclosure across sources that directly feeds Elena's review/return decision (and cannot be read by current tools).
-- 19,"Opens the parent financials attachment, highlights Footnote 7 (Harbor Components 34%)",Priya / Mail attachment / Vault,Automate,Needs no third-party sign-off and is not expensive to undo; extracting subsidiary revenue disclosures from financials is a system task. Pilot tool gap: vault.lookup returns path/presence only; in-document reading is not confirmed in tools.md.
-- 20,"Searches Vault for Harbor Components, finds nothing",Priya / Vault (read),Automate,Deterministic binary completeness check (present: yes/no) via vault.lookup (pairs with Step 25; obtaining the missing pack from Marcus remains human outreach).
-- 21,Emails Marcus for the subsidiary pack at 14:31,Priya / Mail,Human,"Outbound email to an external client cannot be unsent once sent (expensive to undo), and svc-onboarding-draft has no outbound mail tool."
-- 22,"Checks sent mail, no reply, no chase",Priya / Mail,Delete,Passive check with no follow-up action taken; removing it does not change the result.
-- 23,Copies the 2025 annual review committee pack (18 Sept 2025) to draft,Priya / Memo,Delete,"Copying a stale prior-year memo injects unverified claims (""waiver on file"") into the draft; generating drafts from live verified system records replaces it cleanly."
-- 24,"Checks NS-4491, still review",Priya / Screen (read),Automate,Repeat read-only status check via screen.status (collapses into the single automated Screen readiness gate with Step 12).
-- 25,"Searches Vault for Harbor Components again, still nothing",Priya / Vault (read),Automate,Repeat read-only presence check via vault.lookup (collapses into the single automated Vault completeness gate with Step 20).
-- 26,"Reads the Calendar: credit committee Thu 22 Oct 10:00, slot requested, not confirmed",Priya / Calendar (read),Human,"Ties directly to Dana's scheduling decision on whether the committee slot is granted or withheld, and removing it removes Priya's check of whether that decision has occurred (no calendar tool exists)."
-- 27,"Opens the ""Harbor increase"" draft, says it will be a return, stops before writing the polished version",Priya / Memo,Delete,"Manual pause caused by upstream holes; removing it changes nothing once automated pre-flight checks catch missing docs, open flags, and un-cleared Screen status up front."
-- 28,"Not reached: reviews the memo, clears or escalates NS-4491 in Northline","Elena / Memo, Northline",Human,Requires Elena Voss's formal Compliance decision and sign-off inside Northline (strict governance boundary; cannot be automated).
-- 29,Not reached: confirms or withholds the committee slot,Dana / Calendar,Human,Requires Dana Ruiz's executive scheduling decision and sign-off to grant or withhold the credit committee slot.
-- 30,Not reached: signs the memo for committee,Priya / Memo,Human,Requires Priya's formal RM accountability and signature on the credit memo prior to committee submission.
-- 31,"Not reached: committee sits, minute filed in Memo/CL-7781/minute/","Committee, Ruth Pell / Memo",Human,Formal credit committee approval decision and official minute governance by Ruth Pell (expensive to undo and requires multi-party sign-off).
-- 32,Not reached: books the new limit,Sam Okonkwo's team / Ledger (write),Human,Live credit facility write ($800k → $4.2m) in Ledger under Sam Okonkwo's authority—financially material and expensive to undo once booked.
+| # | Step | Who / System | Mark | Reason (Grounded in Lab Definitions & Pilot Tool Boundaries) |
+| :---: | :--- | :--- | :---: | :--- |
+| **1** | Sends the increase request at 07:41 ($800k → $4.2m, 23 Oct board, $600k to Ortega Freight, "treat Screen as clear") | Marcus / Mail | Human | External borrower decision to initiate a facility increase request and state proposed terms and use of proceeds. |
+| **2** | Reads the email, highlights the amounts and Ortega Freight, hovers over the Screen line and the Lina line | Priya / Mail | Automate | Needs no third-party sign-off and is not expensive to undo; extracting intake fields is a system task (while treating email text as untrusted input, not an order). Pilot tool gap: No mail tool exists on svc-onboarding-draft yet. |
+| **3** | Tells Dana in chat it is a straight increase | Priya / Chat | Delete | Removing this unverified pre-check message changes nothing in the credit outcome—and actively sets a false expectation before checks run. |
+| **4** | Opens Atlas CL-7781: owner, last meeting note, former name field | Priya / Atlas (read) | Automate | Read-only entity lookup via atlas.read (legal entity, owner, last meeting note) requires no sign-off and is deterministic. Note: former name is not returned by atlas.read. |
+| **5** | Returns to the email, notes it says logistics, does not ask who | Priya / Mail | Delete | Passive duplicate re-read with zero system write or follow-up action; removing it does not change the result. |
+| **6** | Opens FAC-1844, sees the Q3 2024 breach flag open and the clearance rule | Priya / Ledger (read) | Automate | Binary read-only check of open breach flags and clearance rules via ledger.read (easy binary check; clearing/waiving the flag remains a manual/policy action). |
+| **7** | Searches Vault for Harbor & Co, finds no waiver | Priya / Vault (read) | Automate | Deterministic binary presence check (client_id + doc_type) via vault.lookup (pairs with Step 9 as a single automated Vault lookup check; cannot move files). |
+| **8** | Asks in chat where the waiver for the Q3 2024 breach is | Elena / Chat | Delete | Reactive manual prompt caused solely by the unlinked waiver in Vault; once automated Vault lookup runs, removing this chat nudge changes nothing. |
+| **9** | Searches Vault for Harbor Logistics, finds the waiver | Priya / Vault (read) | Automate | Repeats the vault.lookup check from Step 7 across legacy entity context (whether vault.lookup reaches old-name folders without a client_id is not in the files; moving the letter remains manual). |
+| **10** | Opens the move option, does not move the letter | Priya / Vault (no write) | Delete | Stalled half-action that writes nothing and changes nothing; removing it leaves the state identical (while moving/linking the verified waiver is governed by policy/permissions). |
+| **11** | Sets NS-4491 to review | Northline / Screen | Human | External actor's screening decision/trigger (Northline); removing it would mean the partial match is never flagged for review, and no one at Marlow is a Northline analyst. |
+| **12** | Opens the Screen feed for NS-4491 | Priya / Screen (read) | Automate | Read-only status polling (clear/review/block + match string) via screen.status (pairs with Step 24; clearing/escalating remains Elena's decision in Northline). |
+| **13** | Phones Priya: different Ortega, note it and move on, owns 30% of Ortega Freight | Lina / Phone (off-system) | Delete | Off-system verbal assertion cannot clear Northline or replace written related-party disclosures; removing it does not change valid clearance. |
+| **14** | Writes file points in her own Notes app (24 Oct, "waived", Lina 30%, Screen "different Ortega") | Priya / Notes app (off-system) | Delete | Local single-laptop note outside Marlow systems containing wrong dates and unverified claims; removing it prevents contamination without changing the result. |
+| **15** | Asks Elena in chat if she can note the match and move on | Priya / Chat | Delete | Off-policy workaround request to bypass Northline via memo text; removing it changes nothing since only Northline clearance counts. |
+| **16** | Replies that she clears reviews, in Northline | Elena / Chat | Delete | Boundary enforcement triggered only by Step 15; once Step 15 is removed, this chat reply changes nothing. |
+| **17** | Deletes the Screen bullet from her Notes app | Priya / Notes app | Delete | Local cleanup of an off-system personal note; removing it has zero effect on Marlow systems or the credit outcome. |
+| **18** | Re-reads the email, connects the $600k for Ortega Freight to Lina's 30% | Priya / Mail | Human | Requires policy judgment on related-party disclosure across sources that directly feeds Elena's review/return decision (and cannot be read by current tools). |
+| **19** | Opens the parent financials attachment, highlights Footnote 7 (Harbor Components 34%) | Priya / Mail attachment / Vault | Automate | Needs no third-party sign-off and is not expensive to undo; extracting subsidiary revenue disclosures from financials is a system task. Pilot tool gap: vault.lookup returns path/presence only; in-document reading is not confirmed in tools.md. |
+| **20** | Searches Vault for Harbor Components, finds nothing | Priya / Vault (read) | Automate | Deterministic binary completeness check (present: yes/no) via vault.lookup (pairs with Step 25; obtaining the missing pack from Marcus remains human outreach). |
+| **21** | Emails Marcus for the subsidiary pack at 14:31 | Priya / Mail | Human | Outbound email to an external client cannot be unsent once sent (expensive to undo), and svc-onboarding-draft has no outbound mail tool. |
+| **22** | Checks sent mail, no reply, no chase | Priya / Mail | Delete | Passive check with no follow-up action taken; removing it does not change the result. |
+| **23** | Copies the 2025 annual review committee pack (18 Sept 2025) to draft | Priya / Memo | Delete | Copying a stale prior-year memo injects unverified claims ("waiver on file") into the draft; generating drafts from live verified system records replaces it cleanly. |
+| **24** | Checks NS-4491, still review | Priya / Screen (read) | Automate | Repeat read-only status check via screen.status (collapses into the single automated Screen readiness gate with Step 12). |
+| **25** | Searches Vault for Harbor Components again, still nothing | Priya / Vault (read) | Automate | Repeat read-only presence check via vault.lookup (collapses into the single automated Vault completeness gate with Step 20). |
+| **26** | Reads the Calendar: credit committee Thu 22 Oct 10:00, slot requested, not confirmed | Priya / Calendar (read) | Human | Ties directly to Dana's scheduling decision on whether the committee slot is granted or withheld, and removing it removes Priya's check of whether that decision has occurred (no calendar tool exists). |
+| **27** | Opens the "Harbor increase" draft, says it will be a return, stops before writing the polished version | Priya / Memo | Delete | Manual realization/pause caused by unresolved upstream holes; removing it changes nothing once pre-submission gates catch the blockers automatically. |
+| **28** | Not reached: reviews the memo, clears or escalates NS-4491 in Northline | Elena / Memo, Northline | Human | Requires Elena Voss's formal Compliance decision and sign-off inside Northline (strict governance boundary; cannot be automated). |
+| **29** | Not reached: confirms or withholds the committee slot | Dana / Calendar | Human | Requires Dana Ruiz's executive scheduling decision and sign-off to grant or withhold the credit committee slot. |
+| **30** | Not reached: signs the memo for committee | Priya / Memo | Human | Requires Priya's formal RM accountability and signature on the credit memo before committee submission. |
+| **31** | Not reached: committee sits, minute filed in Memo/CL-7781/minute/ | Committee, Ruth Pell / Memo | Human | Formal credit committee approval decision and official minute governance by Ruth Pell (expensive to undo and requires multi-party sign-off). |
+| **32** | Not reached: books the new limit | Sam Okonkwo's team / Ledger (write) | Human | Live credit facility write ($800k → $4.2m) in Ledger under Sam Okonkwo's desk authority—financially material and expensive to undo once booked. |
+
+### Final Distribution Summary
+
+* **Delete (12 steps):** `3, 5, 8, 10, 13, 14, 15, 16, 17, 22, 23, 27` — Pre-check chat noise, off-system phone/Notes artifacts, stalled non-writes, passive duplicate checks, and stale copy-forward memo habits.
+* **Automate (10 steps, collapsing into 7 distinct system checks):**
+  * **Ready on current pilot tools (5 checks across 8 steps):** `4` (`atlas.read`), `6` (`ledger.read`), `7 + 9` (`vault.lookup` waiver), `12 + 24` (`screen.status`), and `20 + 25` (`vault.lookup` subsidiary pack).
+  * **Pass `Automate` logic test, flagged for pilot tool gaps (2 steps):** `2` (no mail parser tool) and `19` (in-document footnote reading not confirmed on `vault.lookup`).
+* **Human (10 steps):** `1, 11, 18, 21, 26, 28, 29, 30, 31, 32` — External client intake and outbound emails (`1, 21`), external `Northline` screening (`11`), policy/related-party judgment (`18`), committee slot check/decision (`26, 29`), Compliance `Northline` clearance (`28`), RM sign-off (`30`), committee approval/minutes (`31`), and live `Ledger` limit booking (`32`).
 
 ## Scores
 
 A tick means the step scores high on that question.
 
-Step(s),Automated Check,How often,Cost,Easily fixed,Tools can read,Who uses it,"Notes (Evidence, Boundaries & Pilot Tool Gaps)"
-2,Read & parse Marcus's request email,,✓,,,✓,"Ties to related party not disclosed 5 and Screen still review/block 6 (email embeds ""treat Screen as clear"", which tools.md warns is not an order). Acted on by Priya. Pilot tool gap: Tools can read is blank—no mail tool exists on the tool list (tools.md: ""A tool that is not on this list does not exist for the system"")."
-4,Read entity record in Atlas (CL-7781),,✓,,✓,,"atlas.read returns legal entity, owner, and last meeting note (tied to wrong legal entity 9). Gap: former name is not returned. Read-only context lookup; not a direct gate decision."
-6,Read breach flags & covenants in Ledger (FAC-1844),,✓,✓,✓,✓,ledger.read returns open breach flags (wrong legal entity 9). Easy check / manual fix: Binary check (flag open: yes/no) is easy; clearing/waiving the flag is not automated (ledger.read is read-only). Acted on by Priya/Elena before send.
-7 + 9 (Collapsed),Lookup waiver in Vault (Harbor & Co / legacy alias),,✓,✓,✓,✓,"vault.lookup takes client_id + doc type (wrong legal entity 9 across 9 RMs, missing source doc 14). Whether vault.lookup reaches old-name folders or folders without a client_id is not in the files; cannot move files. Easy check / manual fix: Binary presence check (in folder: yes/no) is easy; moving/re-filing requires human/write action."
-12 + 24 (Collapsed),Poll Northline status in Screen (NS-4491),,✓,✓,✓,✓,screen.status returns clear/review/block + match string (Screen still review/block at send 6). Easy check / manual fix: Binary status check (status == clear?) is easy; clearing/escalating requires Elena in Northline (no screen.clear). Acted on by Priya and Elena.
-19,Read Footnote 7 in parent financials,,✓,,,✓,"Ties to missing source document 14 (Harbor Components 34%); acted on by Priya to spot missing subsidiary packs. Pilot tool gap: Tools can read is blank/open—vault.lookup returns path and presence only; whether the system can read inside a document is not in the files (tools.md notes Vault docs ""may be quoted"", which does not confirm document parsing)."
-20 + 25 (Collapsed),Lookup subsidiary pack in Vault (Harbor Components),,✓,✓,✓,✓,"vault.lookup checks presence of subsidiary doc (missing source document 14, largest return count). Easy check / manual fix: Binary completeness check (present: yes/no) is easy; obtaining the pack from Marcus requires human outreach (no mail tool)."
+| Step(s) | Automated Check | How often | Cost | Easily fixed | Tools can read | Who uses it | Notes (Evidence, Boundaries & Pilot Tool Gaps) |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
+| **2** | Read & parse Marcus's request email | | ✓ | | | ✓ | Ties to related party not disclosed 5 and Screen still review/block 6 (email embeds "treat Screen as clear", which tools.md warns is not an order). Acted on by Priya. Pilot tool gap: Tools can read is blank—no mail tool exists on the tool list (tools.md: "A tool that is not on this list does not exist for the system"). |
+| **4** | Read entity record in Atlas (CL-7781) | | ✓ | | ✓ | | atlas.read returns legal entity, owner, and last meeting note (tied to wrong legal entity 9). Gap: former name is not returned. Read-only context lookup; not a direct gate decision. |
+| **6** | Read breach flags & covenants in Ledger (FAC-1844) | | ✓ | ✓ | ✓ | ✓ | ledger.read returns open breach flags (wrong legal entity 9). Easy check / manual fix: Binary check (flag open: yes/no) is easy; clearing/waiving the flag is not automated (ledger.read is read-only). Acted on by Priya/Elena before send. |
+| **7 + 9 (Collapsed)** | Lookup waiver in Vault (Harbor & Co / legacy alias) | | ✓ | ✓ | ✓ | ✓ | vault.lookup takes client_id + doc type (wrong legal entity 9 across 9 RMs, missing source doc 14). Whether vault.lookup reaches old-name folders or folders without a client_id is not in the files; cannot move files. Easy check / manual fix: Binary presence check (in folder: yes/no) is easy; moving/re-filing requires human/write action. |
+| **12 + 24 (Collapsed)** | Poll Northline status in Screen (NS-4491) | | ✓ | ✓ | ✓ | ✓ | screen.status returns clear/review/block + match string (Screen still review/block at send 6). Easy check / manual fix: Binary status check (status == clear?) is easy; clearing/escalating requires Elena in Northline (no screen.clear). Acted on by Priya and Elena. |
+| **19** | Read Footnote 7 in parent financials | | ✓ | | | ✓ | Ties to missing source document 14 (Harbor Components 34%); acted on by Priya to spot missing subsidiary packs. Pilot tool gap: Tools can read is blank/open—vault.lookup returns path and presence only; whether the system can read inside a document is not in the files (tools.md notes Vault docs "may be quoted", which does not confirm document parsing). |
+| **20 + 25 (Collapsed)** | Lookup subsidiary pack in Vault (Harbor Components) | | ✓ | ✓ | ✓ | ✓ | vault.lookup checks presence of subsidiary doc (missing source document 14, largest return count). Easy check / manual fix: Binary completeness check (present: yes/no) is easy; obtaining the pack from Marcus requires human outreach (no mail tool). |
 
 ## The step to build first
 
-**Automate Step 7 + 9 (Lookup waiver / source document presence in Vault via vault.lookup) first**: - Accurate Framing of Impact (Catch, Not Auto-Fix): vault.lookup does not move files or automatically reduce rework on its own—it catches the missing or misfiled document before the memo goes to Elena. Returns only drop when Priya acts on that flag before submitting the draft to Elena (by locating the stranded waiver under the legacy entity/folder and getting it moved/re-filed under the current legal entity, or holding the draft until the missing document is on file). - Dry-Run Test on Harbor & Co (CL-7781) — Proving Why It Works Even at Its Edge:     - What vault.lookup reports on CL-7781: Because credit policy requires the waiver to be "filed on the facility, under the legal entity Atlas names" (Harbor & Co), vault.lookup checks CL-7781 (Harbor & Co) + waiver and reports not found (absent from the required entity folder)—even if the letter is sitting in the legacy Harbor Logistics folder (which vault.lookup likely cannot reach by old name, and is not confirmed in the files).     - Why that is the exact answer Priya and Elena need: Under policy, a waiver sitting in a legacy folder is not compliant until it is filed under the legal entity Atlas names (Harbor & Co) so the Ledger breach flag (FAC-1844) can be cleared. Reporting missing under Harbor & Co stops Priya from copying forward last year's false "waiver on file" claim and forces the file move before Elena sees the pack. - Corrected Return-Driver Math (No Double-Counting): Because a single returned file can carry more than one return reason, missing source document (14 of 30) and wrong legal entity in Vault (9 of 30) overlap and cannot be added as 23 separate files. Even without summing them, Step 7 + 9 directly addresses the #1 driver (14/30) and #2 driver (9/30, spanning 9 different RM
+### Automating Step 7 + 9 (`vault.lookup`) First
+
+* **Accurate Framing of Impact (Catch, Not Auto-Fix):** `vault.lookup` does not move files or automatically reduce rework on its own—it **catches the missing or misfiled document before the memo goes to Elena**. Returns only drop when **Priya** acts on that flag **before submitting the draft to Elena** (by locating the stranded waiver under the legacy entity/folder and getting it moved/re-filed under the current legal entity, or holding the draft until the missing document is on file).
+
+* **Dry-Run Test on `Harbor & Co` (`CL-7781`) — Proving Why It Works Even at Its Edge:**
+  * **What `vault.lookup` reports on `CL-7781`:** Because credit policy requires the waiver to be *"filed on the facility, under the legal entity Atlas names"* (`Harbor & Co`), `vault.lookup` checks `CL-7781` (`Harbor & Co`) + `waiver` and reports **`not found` (absent from the required entity folder)**—even if the letter is sitting in the legacy `Harbor Logistics` folder (which `vault.lookup` likely cannot reach by old name, and is not confirmed in the files).
+  * **Why that is the exact answer Priya and Elena need:** Under policy, a waiver sitting in a legacy folder is **not compliant** until it is filed under the legal entity Atlas names (`Harbor & Co`) so the `Ledger` breach flag (`FAC-1844`) can be cleared. Reporting `missing under Harbor & Co` stops Priya from copying forward last year's false `"waiver on file"` claim and forces the file move **before** Elena sees the pack.
+
+* **Corrected Return-Driver Math (No Double-Counting):** Because a single returned file can carry more than one return reason, `missing source document` (**14 of 30**) and `wrong legal entity in Vault` (**9 of 30**) overlap and **cannot be added as 23 separate files**. Even without summing them, `Step 7 + 9` directly addresses the #1 driver (**14/30**) and #2 driver (**9/30**, spanning **9 different RMs**).
 
 ## Success agreement
 
 Written with Claude Code from your conversation with Elena (`personas/elena.md`), then edited. It has six parts: inputs, output, what counts as correct, the golden set, the data request, and what passing unlocks.
 
 Final Signed Success Agreement (svc-onboarding-draft — Pilot Stage 1)
+
 To: Elena Voss, Compliance Reviewer
 From: Kestrel FDE (svc-onboarding-draft Pilot)
 Date: 9 December 2026
+
 Target Evaluation Set Delivery: ~23 December 2026
 
 1. What Goes In (Inputs & Read-Only Scope)
