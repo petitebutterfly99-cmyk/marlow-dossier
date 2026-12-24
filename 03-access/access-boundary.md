@@ -70,7 +70,7 @@ Map: my own, 02-workflow/decomposition.md
 | B8 Draft the memo | Added, from 23 | Outputs of B1 to B5 and B7 | Write a cited draft that lists every blocker | Staging draft, recommendation left blank | Workflow with a model step | Memo, memo.draft |
 
 ```mermaid
-%%{init: {"themeVariables": {"fontSize": "34px"}, "flowchart": {"nodeSpacing": 20, "rankSpacing": 40, "wrappingWidth": 190}}}%%
+%%{init: {"themeVariables": {"fontSize": "24px"}, "flowchart": {"nodeSpacing": 20, "rankSpacing": 40, "wrappingWidth": 190}}}%%
 flowchart TB
 L[Ledger, held by Sam Okonkwo]
 A[Atlas, held by Relationship data team]
@@ -156,7 +156,7 @@ Data the tools can't get: The architecture hints at gaps ("there is no mail tool
 ### After: my refined architecture
 
 ```mermaid
-%%{init: {"themeVariables": {"fontSize": "34px"}, "flowchart": {"nodeSpacing": 20, "rankSpacing": 40, "wrappingWidth": 190}}}%%
+%%{init: {"themeVariables": {"fontSize": "24px"}, "flowchart": {"nodeSpacing": 20, "rankSpacing": 40, "wrappingWidth": 190}}}%%
 flowchart TB
 L[Ledger, held by Sam Okonkwo]
 A[Atlas, held by Relationship data team]
