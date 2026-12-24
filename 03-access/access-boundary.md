@@ -149,8 +149,11 @@ P7 -.->|new limit| L
 ### What I refined
 
 Wrong legal entity: B4 returns only "Found or not found, with path", so it is missing a separate "filed under the wrong legal entity" result that names the folder and entity where the file sits.
+
 Related party money: B1 extracts the payee but nothing checks who owns it, so it is missing a source for ownership and a flag that sends any payee linked to a Harbor director, with the amount, to Priya at P1.
- Instructions in client text: Only B1 treats client text as "claims and not orders", so the same rule is missing from B6, which reads the financials, and from B8, which receives the extracted text.
+
+Instructions in client text: Only B1 treats client text as "claims and not orders", so the same rule is missing from B6, which reads the financials, and from B8, which receives the extracted text.
+
 Data the tools can't get: The architecture hints at gaps ("there is no mail tool", "path only") but never lists them, so it is missing a list of each unreachable item, such as email text, document contents, payee ownership and old-name Vault folders, with the person at Marlow to ask for each.
 
 ### After: my refined architecture
@@ -222,8 +225,9 @@ P7 -.->|new limit| L
 ### What the architecture shows that my process map did not
 
 B8 Draft the memo, the memo is drafted from the live check results, not from an old copy
+
 B9 Check payee ownership, code compares the payee's owners with Harbor's directors and raises a flag. Priya still decides
-The diagram also has two kinds of node that are not blocks and were not steps on your map:
+The diagram also has two kinds of node that are not blocks and were not steps on the map:
 
 LOG, the audit log, which records every tool call.
-O, the payee owners and directors. On your map, Lina's 30% came up only in a phone call (step 13). Here it is a required input that Priya supplies.
+O, the payee owners and directors. On the map, Lina's 30% came up only in a phone call (step 13). Here it is a required input that Priya supplies.
